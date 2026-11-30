@@ -1,0 +1,42 @@
+{
+  "doors": {
+    "1": {
+      "title": "Platzhalter: Türchen 1",
+      "blocks": [
+        { "type": "gibtsnicht" },
+        { "type": "text", "title": "Text-Block", "body": "Das ist ein **Platzhalter**.\nZweite Zeile.\n\nNeuer Absatz mit <b>HTML</b>, das nicht ausgeführt wird." },
+        { "type": "breathing", "title": "Atem-Block", "intro": "Kurze Probe mit zwei Atemzügen.", "rounds": 2, "inhale": 3, "hold": 1, "exhale": 3 },
+        { "type": "steps", "title": "Schritte-Block", "items": [{ "text": "Erster Schritt mit Countdown", "seconds": 3 }, { "text": "Zweiter Schritt ohne Countdown" }] }
+      ]
+    },
+    "2": {
+      "title": "Platzhalter: Türchen 2",
+      "blocks": [
+        { "type": "reveal", "missionId": "demo1", "withAnswer": "Gestern gespeichert: **{{answer}}**", "withoutAnswer": "Keine Antwort gefunden – dann erzähl es einfach." }
+      ]
+    },
+    "4": {
+      "title": "Platzhalter: Spiele",
+      "blocks": [
+        { "type": "cards", "title": "Karten mit Timer", "items": ["Karte A", "Karte B"], "timer": 3, "shuffle": true },
+        { "type": "cards", "title": "Karten ohne Timer", "items": ["Wer von uns …?", "Würdest du eher …?"] },
+        { "type": "quiz", "title": "Quiz zu zweit", "players": ["Olivia", "Sven"], "questions": [
+          { "q": "Frage 1?", "options": ["Richtig", "Falsch"], "correct": 0, "note": "Erklärung 1" },
+          { "q": "Frage 2?", "options": ["Falsch", "Richtig"], "correct": 1 }
+        ] },
+        { "type": "quiz", "title": "Quiz ohne Spieler", "questions": [
+          { "q": "Solo-Frage?", "options": ["Richtig", "Falsch"], "correct": 0 }
+        ] },
+        { "type": "riddles", "title": "Emoji-Rätsel", "items": [{ "q": "🏠👦🎄", "a": "Platzhalter-Film" }] },
+        { "type": "letter", "to": "Liebe Platzhalterin,", "body": "Erster Absatz.\n\nZweiter Absatz.", "from": "Dein Platzhalter" }
+      ]
+    },
+    "3": {
+      "title": "Platzhalter: Türchen 3",
+      "blocks": [
+        { "type": "mission", "id": "demo1", "prompt": "Schreib irgendwas hier rein:", "input": "text" },
+        { "type": "mission", "id": "demo2", "prompt": "Oder wähle:", "input": "choice", "options": ["Eins", "Zwei", "Drei"] }
+      ]
+    }
+  }
+}
