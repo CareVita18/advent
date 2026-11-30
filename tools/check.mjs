@@ -35,6 +35,15 @@ for (let day = 1; day <= 24; day++) {
   }
 }
 
+if (bundle.photo) {
+  const photo = await decryptJson(key, bundle.photo);
+  if (typeof photo === 'string' && photo.startsWith('data:image/jpeg;base64,')) console.log('Foto: ok');
+  else {
+    console.log('Foto: FEHLER: nicht entschlüsselbar');
+    bad++;
+  }
+}
+
 for (const e of crossCheck(doors)) {
   console.log(`FEHLER: ${e}`);
   bad++;

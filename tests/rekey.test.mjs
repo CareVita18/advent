@@ -22,6 +22,15 @@ test('rekeyBundle re-encrypts every door under the new word with a fresh salt', 
   assert.deepEqual(await decryptJson(key, fresh.doors['7']), { title: 'b', blocks: [] });
 });
 
+test('rekeyBundle also re-encrypts the photo', async () => {
+  const old = await makeBundle('alt', { 1: { title: 'a', blocks: [] } });
+  const oldKey = await unlockBundle('alt', old);
+  old.photo = await encryptJson(oldKey, 'data:image/jpeg;base64,AAAA');
+  const fresh = await rekeyBundle(old, 'alt', 'neu');
+  const key = await unlockBundle('neu', fresh);
+  assert.equal(await decryptJson(key, fresh.photo), 'data:image/jpeg;base64,AAAA');
+});
+
 test('rekeyBundle refuses a wrong old word', async () => {
   const old = await makeBundle('richtig', { 1: { title: 'a', blocks: [] } });
   await assert.rejects(() => rekeyBundle(old, 'falsch', 'neu'));

@@ -74,6 +74,19 @@ function useBundle(bundle, key) {
   currentKey = key;
   currentSalt = bundle.salt;
   source = bundleSource(bundle, key);
+  showPhoto(bundle, key);
+}
+
+// Euer Foto liegt verschlüsselt im Bündel und blendet erst nach dem Zauberwort ein.
+async function showPhoto(bundle, key) {
+  if (!bundle.photo) return;
+  const url = await decryptJson(key, bundle.photo);
+  if (typeof url !== 'string' || !url.startsWith('data:image/jpeg;base64,')) return;
+  const el = $('hero-photo');
+  el.style.backgroundImage = `url("${url}")`;
+  $('screen-calendar').classList.add('has-photo');
+  void el.offsetWidth; // Startzustand festhalten, damit das Einblenden auch ohne Animations-Frame klappt
+  el.classList.add('show');
 }
 
 // Die Home-Bildschirm-App lädt oft nicht neu – neue Türchen deshalb selbst nachholen.

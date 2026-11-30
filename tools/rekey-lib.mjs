@@ -12,5 +12,10 @@ export async function rekeyBundle(bundle, oldPass, newPass) {
     if (door === null) throw new Error(`Tür ${day} nicht entschlüsselbar.`);
     out.doors[day] = await encryptJson(newKey, door);
   }
+  if (bundle.photo) {
+    const photo = await decryptJson(oldKey, bundle.photo);
+    if (photo === null) throw new Error('Foto nicht entschlüsselbar.');
+    out.photo = await encryptJson(newKey, photo);
+  }
   return out;
 }
