@@ -48,6 +48,11 @@ export function steps(block, ctx) {
     }
   }
 
+  // Startzustand: kein leerer Kasten, sondern ein kurzer Überblick.
+  const total = items.reduce((sum, it) => sum + (it.seconds || 0), 0);
+  counter.textContent = `${items.length} Schritte${total ? ` · ca. ${Math.max(1, Math.round(total / 60))} Min.` : ''}`;
+  textEl.innerHTML = formatText(block.readyText || 'Bereit? Tipp unten auf den Knopf, dann geht’s los.');
+
   button.onclick = () => showStep(index >= items.length ? 0 : index + 1);
   ctx.onClose?.(() => { clear(); lock.release(); });
 
