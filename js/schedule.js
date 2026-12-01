@@ -8,7 +8,7 @@ const row = (slot, mode, opener) => ({ slot, mode, opener });
 
 export const DAYS = {
   1: row(E, 'olivia', 'Olivia'),
-  2: row(E, 'together', 'Sven'),
+  2: row(M, 'together', 'Sven'), // verlegt: Sven hat abends Weihnachtsfeier
   3: row(E, 'olivia', 'Olivia'),
   4: row(M, 'together', 'Olivia'),
   5: row(M, 'together', 'Sven'),

@@ -19,6 +19,12 @@ test('morning door 4 opens at 05:00 on Dec 4', () => {
   assert.equal(isUnlocked(4, at(4, 5, 0)), true);
 });
 
+test('door 2 moved to the morning (Sven has a Christmas party that evening)', () => {
+  assert.equal(DAYS[2].slot, 'morning');
+  assert.equal(isUnlocked(2, at(2, 4, 59)), false);
+  assert.equal(isUnlocked(2, at(2, 5, 0)), true);
+});
+
 test('past doors stay open after midnight', () => {
   assert.equal(isUnlocked(2, at(3, 0, 30)), true);
 });
@@ -40,8 +46,8 @@ test('unlockAt returns local time of the slot', () => {
 test('schedule has 24 doors with the agreed mix', () => {
   assert.equal(Object.keys(DAYS).length, 24);
   const count = (slot, mode) => Object.values(DAYS).filter(x => x.slot === slot && x.mode === mode).length;
-  assert.equal(count('morning', 'together'), 9);
-  assert.equal(count('evening', 'together'), 7);
+  assert.equal(count('morning', 'together'), 10);
+  assert.equal(count('evening', 'together'), 6);
   assert.equal(count('evening', 'olivia'), 7);
   assert.equal(count('morning', 'finale'), 1);
 });
